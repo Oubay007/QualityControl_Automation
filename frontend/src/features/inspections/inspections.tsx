@@ -2,6 +2,7 @@ import {
   CheckCircle2,
   Clock3,
   Filter,
+  Plus,
   Search,
   X,
   XCircle,
@@ -96,7 +97,10 @@ export function Inspections() {
          <button
   onClick={() => setShowNewInspection(true)}
   className="flex items-center justify-center gap-2 rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-slate-800"
-></button>
+>
+  <Plus className="h-4 w-4" />
+  New inspection
+</button>
         </div>
 
         {/* Summary */}

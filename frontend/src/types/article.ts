@@ -6,10 +6,18 @@ export interface Article {
   name: string;
 
   description?: string;
+}
 
-  targetCycleTimeSeconds: number;
+export interface ArticleMeasurement {
+  id: string;
 
-  active: boolean;
+  articleId: string;
 
-  createdAt: string;
+  name: string;
+
+  minimum?: number | null;
+
+  maximum?: number | null;
+
+  unit: string;
 }

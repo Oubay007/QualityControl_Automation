@@ -7,27 +7,18 @@ export const articles: Article[] = [
     code: "PRD-1042",
     name: "Housing Assembly A",
     description: "Main aluminum housing assembly",
-    targetCycleTimeSeconds: 42,
-    active: true,
-    createdAt: "2026-01-12T08:00:00Z",
   },
   {
     id: "ART-002",
     code: "PRD-2087",
     name: "Valve Body B",
     description: "Precision valve body",
-    targetCycleTimeSeconds: 58,
-    active: true,
-    createdAt: "2026-02-03T08:00:00Z",
   },
   {
     id: "ART-003",
     code: "PRD-3104",
     name: "Connector C",
     description: "Industrial connector assembly",
-    targetCycleTimeSeconds: 31,
-    active: true,
-    createdAt: "2026-03-18T08:00:00Z",
   },
 ];
 

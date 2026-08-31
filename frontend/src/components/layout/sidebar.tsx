@@ -11,40 +11,57 @@ import {
   Users,
 } from "lucide-react";
 
-interface SidebarProps {
-  onNavigate: (page: "dashboard" | "inspections") => void;
+export type Page =
+  | "dashboard"
+  | "inspections"
+  | "machines"
+  | "defects"
+  | "production"
+  | "articles"
+  | "analytics"
+  | "reports";
+
+interface NavItem {
+  key: Page;
+  label: string;
+  icon: typeof LayoutDashboard;
 }
 
-const navigation = [
+interface SidebarProps {
+  currentPage: Page;
+  onNavigate: (page: Page) => void;
+}
+
+const navigation: { label: string; items: NavItem[] }[] = [
   {
     label: "OVERVIEW",
-    items: [{ label: "Dashboard", icon: LayoutDashboard }],
+    items: [{ key: "dashboard", label: "Dashboard", icon: LayoutDashboard }],
   },
   {
     label: "QUALITY",
     items: [
-      { label: "Inspections", icon: ClipboardCheck },
-      { label: "Machines", icon: Factory },
-      { label: "Defects", icon: ShieldAlert },
+      { key: "inspections", label: "Inspections", icon: ClipboardCheck },
+      { key: "machines", label: "Machines", icon: Factory },
+      { key: "defects", label: "Defects", icon: ShieldAlert },
     ],
   },
   {
     label: "OPERATIONS",
     items: [
-      { label: "Production", icon: Activity },
-      { label: "Articles", icon: Package },
+      { key: "production", label: "Production", icon: Activity },
+      { key: "articles", label: "Articles", icon: Package },
     ],
   },
   {
     label: "INSIGHTS",
     items: [
-      { label: "Analytics", icon: BarChart3 },
-      { label: "Reports", icon: FileBarChart },
+      { key: "analytics", label: "Analytics", icon: BarChart3 },
+      { key: "reports", label: "Reports", icon: FileBarChart },
     ],
   },
 ];
 
-export function Sidebar({ onNavigate }: SidebarProps) {
+export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
   return (
     <aside className="hidden h-screen w-64 shrink-0 flex-col border-r bg-white lg:flex">
       <div className="flex h-16 items-center border-b px-6">
@@ -69,22 +86,23 @@ export function Sidebar({ onNavigate }: SidebarProps) {
             <div className="space-y-0.5">
               {section.items.map((item) => {
                 const Icon = item.icon;
+                const active = item.key === currentPage;
 
                 return (
                   <button
-                    key={item.label}
-                    onClick={() => {
-                      if (item.label === "Dashboard") {
-                        onNavigate("dashboard");
-                      }
-
-                      if (item.label === "Inspections") {
-                        onNavigate("inspections");
-                      }
-                    }}
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-950"
+                    key={item.key}
+                    onClick={() => onNavigate(item.key)}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                      active
+                        ? "bg-slate-100 font-medium text-slate-950"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+                    }`}
                   >
-                    <Icon className="h-[17px] w-[17px]" strokeWidth={1.8} />
+                    <Icon
+                      className="h-[17px] w-[17px]"
+                      strokeWidth={active ? 2.2 : 1.8}
+                    />
                     {item.label}
                   </button>
                 );

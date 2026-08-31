@@ -1,6 +1,10 @@
 import { Bell, Menu, Search } from "lucide-react";
 
-export function Topbar() {
+interface TopbarProps {
+  pageLabel: string;
+}
+
+export function Topbar({ pageLabel }: TopbarProps) {
   return (
     <header className="flex h-16 items-center justify-between border-b bg-white px-4 lg:px-6">
       <div className="flex items-center gap-3">
@@ -11,7 +15,7 @@ export function Topbar() {
         <div className="hidden items-center gap-2 text-sm text-slate-500 sm:flex">
           <span>QCFlow</span>
           <span>/</span>
-          <span className="font-medium text-slate-900">Dashboard</span>
+          <span className="font-medium text-slate-900">{pageLabel}</span>
         </div>
       </div>
 
